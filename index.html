@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>A Letter Journey for Raissa Felia ♡</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ff6fa3' d='M2 5c0-2 1.5-3.5 3.3-3.5 1.1 0 2.1.6 2.7 1.5.6-.9 1.6-1.5 2.7-1.5C12.5 1.5 14 3 14 5c0 3.7-6 8.5-6 8.5S2 8.7 2 5z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- Introduction Screen -->
+  <section id="intro-screen" class="intro-screen" aria-label="Introduction">
+    <div id="intro-particles" class="intro-particles" aria-hidden="true"></div>
+    <div class="intro-card">
+      <div class="intro-badge">December 13 ♡</div>
+      <h1 class="intro-title">For Raissa Felia ♡</h1>
+      <p class="intro-copy">
+        Some stories are written with words.<br />
+        Some are written with memories.<br />
+        But this little world...<br />
+        Was created just for you.
+      </p>
+      <button id="begin-btn" class="romantic-btn" type="button">
+        Begin Our Little Journey ♡
+      </button>
+    </div>
+  </section>
+
+  <!-- In-Game HUD -->
+  <header id="hud" class="hud hidden">
+    <div class="hud-left">
+      <span id="letter-counter" class="hud-pill">♡ 0 / 5 Letters</span>
+    </div>
+    <div class="hud-right">
+      <button id="music-toggle" class="hud-btn" type="button" aria-label="Toggle music">♪ Music On</button>
+      <button id="restart-hud-btn" class="hud-btn hud-btn-subtle" type="button" aria-label="Restart journey">↺ Restart</button>
+    </div>
+  </header>
+
+  <!-- Area Chapter Banner -->
+  <div id="area-banner" class="area-banner hidden" aria-live="polite">
+    <span id="area-chapter" class="area-chapter">Chapter I</span>
+    <span id="area-title" class="area-title">The Beginning of Something Beautiful</span>
+  </div>
+
+  <!-- Desktop / Clickable Prompt When Near Envelope -->
+  <div id="interact-prompt-bar" class="interact-prompt-bar hidden">
+    <button id="interact-btn" class="interact-btn" type="button">Read Letter ♡ (E)</button>
+  </div>
+
+  <!-- Subtle Desktop Controls Hint -->
+  <div id="controls-hint" class="controls-hint hidden">
+    Move: <span>←</span> <span>→</span> or <span>A</span> <span>D</span> · Open Letter: <span>E</span>
+  </div>
+
+  <!-- Mobile Touch Controls -->
+  <div id="touch-controls" class="touch-controls hidden">
+    <div class="touch-dir-group">
+      <button id="touch-left" class="touch-btn" type="button" aria-label="Walk left">◀</button>
+      <button id="touch-right" class="touch-btn" type="button" aria-label="Walk right">▶</button>
+    </div>
+    <button id="touch-interact" class="touch-interact-btn hidden" type="button">Open Letter ♡</button>
+  </div>
+
+  <!-- Letter Opening Modal (Letters 1-5) -->
+  <div id="letter-modal" class="letter-modal hidden" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+    <div class="letter-stage">
+      <!-- Animated Envelope -->
+      <div id="modal-envelope" class="envelope-visual" aria-hidden="true">
+        <div class="env-back"></div>
+        <div class="env-flap"></div>
+        <div class="env-pocket"></div>
+        <div class="env-seal">♡</div>
+      </div>
+
+      <!-- Rising Parchment Card -->
+      <article id="letter-paper" class="letter-paper">
+        <p id="letter-meta" class="letter-meta">The Beginning of Something Beautiful</p>
+        <h2 id="letter-title" class="letter-title">Letter I</h2>
+        <div class="letter-divider" aria-hidden="true"><span>♡</span></div>
+        <p id="letter-poem" class="letter-poem"></p>
+        <div id="letter-heart-anim" class="letter-heart-anim" aria-hidden="true">♡</div>
+        <button id="continue-btn" class="romantic-btn continue-btn" type="button">
+          Continue Journey ♡
+        </button>
+      </article>
+    </div>
+  </div>
+
+  <!-- Final Romantic Ending Screen -->
+  <section id="ending-screen" class="ending-screen hidden" role="dialog" aria-modal="true" aria-label="A Letter For Raissa">
+    <div id="ending-stars" class="ending-stars" aria-hidden="true"></div>
+    <div class="ending-container">
+      <div id="ending-envelope" class="envelope-visual envelope-final-visual" aria-hidden="true">
+        <div class="env-back"></div>
+        <div class="env-flap"></div>
+        <div class="env-pocket"></div>
+        <div class="env-seal">♡</div>
+      </div>
+
+      <div id="ending-scroll" class="ending-card">
+        <div class="ending-header">
+          <span class="ending-date">December 13 · Forever Begins With You</span>
+          <h2 class="ending-heading">A Letter For Raissa</h2>
+        </div>
+
+        <p id="ending-poem" class="ending-poem"></p>
+
+        <button id="ending-reveal-btn" class="ending-reveal-btn" type="button">
+          Read full letter ♡
+        </button>
+
+        <div id="ending-finale-block" class="ending-finale-block hidden">
+          <div class="glowing-heart-wrap" aria-hidden="true">
+            <div class="glowing-heart-halo"></div>
+            <div class="glowing-heart">♥</div>
+          </div>
+          <p class="ending-favorite-line">You are my favorite story, Raissa.</p>
+          <button id="play-again-btn" class="romantic-btn" type="button">
+            Continue... Someone Is Waiting For You ♡
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cinematic Movie Letterbox Bars -->
+  <div id="movie-bars" class="movie-bars hidden" aria-hidden="true">
+    <div class="movie-bar movie-bar-top"></div>
+    <div class="movie-bar movie-bar-bottom"></div>
+  </div>
+
+  <!-- Cutscene Dialogue & Choices -->
+  <div id="cutscene-ui" class="cutscene-ui hidden" role="dialog" aria-live="polite">
+    <div id="cutscene-dialogue-box" class="cutscene-dialogue-box">
+      <div id="cutscene-speaker" class="cutscene-speaker">Your Prince ♡</div>
+      <p id="cutscene-text" class="cutscene-text"></p>
+      <div id="cutscene-continue-hint" class="cutscene-continue-hint">Click to continue ♡</div>
+    </div>
+    <div id="cutscene-choices" class="cutscene-choices hidden">
+      <button id="choice-yes" class="romantic-btn choice-btn choice-yes" type="button">Yess bubyy</button>
+      <button id="choice-no" class="choice-btn choice-no" type="button">No</button>
+    </div>
+  </div>
+
+  <!-- Beautiful Sky Moving Poetries ("Yess bubyy" Ending) -->
+  <div id="sky-gallery" class="sky-gallery hidden" aria-label="Poetries in the sky">
+    <div id="sky-photos-layer" class="sky-photos-layer"></div>
+    <div id="sky-footer" class="sky-footer hidden">
+      <p class="sky-love-banner">Just The Way You Are, My Princess Raissa ♡</p>
+      <button id="sky-replay-btn" class="romantic-btn" type="button">Play Our Journey Again ♡</button>
+    </div>
+  </div>
+
+  <!-- Gentle Sky Retry Overlay ("No" Branch) -->
+  <div id="sad-retry-overlay" class="sad-retry-overlay hidden">
+    <p class="sad-sky-line">In every sky, in every universe... I'll still wait for you.</p>
+    <button id="retry-game-btn" class="romantic-btn" type="button">Retry Journey ♡</button>
+  </div>
+
+  <script src="lib/phaser.min.js"></script>
+  <script src="src/data/letters.js"></script>
+  <script src="src/data/skyPoems.js"></script>
+  <script src="src/audio/SoundManager.js"></script>
+  <script src="src/graphics/PixelArtGenerator.js"></script>
+  <script src="src/ui/UIController.js"></script>
+  <script src="src/scenes/BootScene.js"></script>
+  <script src="src/scenes/WorldScene.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
